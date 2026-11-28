@@ -1,0 +1,75 @@
+/* Glassy Background — styles are only active while body has .glassy-bg */
+
+/* ---- Wallpaper layer -------------------------------------------------- */
+.glassy-bg-layer {
+  display: none;
+}
+
+body.glassy-bg {
+  isolation: isolate;
+  background: transparent;
+}
+
+body.glassy-bg > .glassy-bg-layer {
+  display: block;
+  position: fixed;
+  /* Oversize so the blur doesn't fade at the window edges. */
+  inset: calc(var(--glassy-blur, 24px) * -2);
+  z-index: -1;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(var(--glassy-blur, 24px)) brightness(var(--glassy-brightness, 0.7)) saturate(1.15);
+}
+
+/* ---- Translucent theme colours ---------------------------------------- */
+body.glassy-bg.glassy-bg {
+  --background-primary: color-mix(in srgb, var(--glassy-src-background-primary, #1e1e1e) var(--glassy-panel-opacity), transparent);
+  --background-primary-alt: color-mix(in srgb, var(--glassy-src-background-primary-alt, #1e1e1e) var(--glassy-panel-opacity), transparent);
+  --background-secondary: color-mix(in srgb, var(--glassy-src-background-secondary, #161616) var(--glassy-panel-opacity), transparent);
+  --background-secondary-alt: color-mix(in srgb, var(--glassy-src-background-secondary-alt, #161616) var(--glassy-panel-opacity), transparent);
+  --titlebar-background: color-mix(in srgb, var(--glassy-src-titlebar-background, #161616) var(--glassy-panel-opacity), transparent);
+  --titlebar-background-focused: color-mix(in srgb, var(--glassy-src-titlebar-background-focused, #161616) var(--glassy-panel-opacity), transparent);
+  --tab-container-background: color-mix(in srgb, var(--glassy-src-tab-container-background, #161616) var(--glassy-panel-opacity), transparent);
+  --ribbon-background: color-mix(in srgb, var(--glassy-src-ribbon-background, #161616) var(--glassy-panel-opacity), transparent);
+  --ribbon-background-collapsed: color-mix(in srgb, var(--glassy-src-ribbon-background-collapsed, #161616) var(--glassy-panel-opacity), transparent);
+  --status-bar-background: color-mix(in srgb, var(--glassy-src-status-bar-background, #161616) var(--glassy-panel-opacity), transparent);
+}
+
+/* ---- One glass layer per region ---------------------------------------
+ * Wrappers go fully transparent and each visible surface gets the tint
+ * exactly once, so nested translucent layers don't stack and darken. */
+body.glassy-bg .app-container,
+body.glassy-bg .horizontal-main-container,
+body.glassy-bg .workspace,
+body.glassy-bg .workspace-split,
+body.glassy-bg .workspace-tabs,
+body.glassy-bg .workspace-leaf,
+body.glassy-bg .view-content,
+body.glassy-bg .markdown-source-view,
+body.glassy-bg .markdown-reading-view,
+body.glassy-bg .markdown-preview-view,
+body.glassy-bg .cm-editor,
+body.glassy-bg .cm-scroller {
+  background-color: transparent;
+}
+
+body.glassy-bg .workspace-leaf-content {
+  background-color: var(--background-primary);
+}
+
+body.glassy-bg .mod-sidedock .workspace-leaf-content {
+  background-color: var(--background-secondary);
+}
+
+body.glassy-bg .workspace-tab-header-container {
+  background-color: var(--tab-container-background);
+}
+
+/* ---- Frosted floating UI ---------------------------------------------- */
+body.glassy-bg.glassy-bg-popups :is(.menu, .suggestion-container, .modal, .prompt, .popover, .notice) {
+  background-color: color-mix(in srgb, var(--glassy-src-background-primary, #1e1e1e) 72%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
