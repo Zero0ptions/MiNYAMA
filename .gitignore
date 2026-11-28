@@ -1,0 +1,3 @@
+# Obsidian: local-only secrets and session state
+.obsidian/plugins/obsidian-local-rest-api/data.json
+.obsidian/graph.json

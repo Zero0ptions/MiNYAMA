@@ -1,0 +1,9 @@
+{
+  "id": "glassy-background",
+  "name": "Glassy Background",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Frosted-glass look: a blurred wallpaper (follows your Omarchy background by default) behind translucent panes.",
+  "author": "ZeroOptions",
+  "isDesktopOnly": true
+}
